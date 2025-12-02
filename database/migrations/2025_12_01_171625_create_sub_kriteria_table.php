@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('sub_kriteria', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('kriteria_id')->constrained('kriteria')->onDelete('cascade');
+            $table->string('nama_sub', 100);
+            $table->decimal('nilai_min', 15, 2); // Range minimal
+            $table->decimal('nilai_max', 15, 2); // Range maksimal
+            $table->integer('bobot_sub'); // Nilai/skor (misal 1-5)
+            $table->text('keterangan')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('sub_kriteria');
+    }
+};
